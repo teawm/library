@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "domain.h"   // только порт IStore, никакого libpqxx
+#include "domain.h"
 
 namespace library {
 struct OverdueItem { int loanId; std::string bookTitle, readerName, dueDate; };

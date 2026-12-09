@@ -64,7 +64,7 @@ public:
     const std::string& dueDate() const { return dueDate_; }
     const std::optional<std::string>& returnDate() const { return returnDate_; }
     bool isReturned() const { return returnDate_.has_value(); }
-    // ISO-строки фиксированной ширины сравниваются как даты.
+    
     bool isOverdue(const std::string& today) const { return !isReturned() && dueDate_ < today; }
     void markReturned(const std::string& when) {
         if (isReturned()) throw ConflictError("Выдача уже закрыта");
@@ -72,14 +72,14 @@ public:
         returnDate_ = when;
     }
     void assignId(int id) { if (id_ != 0) throw ValidationError("id уже назначен"); id_ = id; }
-    static std::string today() {                      // POSIX; Windows: localtime_s
+    static std::string today() {
         std::time_t t = std::time(nullptr); std::tm tm{};
         localtime_r(&t, &tm);
         char buf[11]; std::strftime(buf, sizeof buf, "%Y-%m-%d", &tm); return buf;
     }
-    static std::string addDays(const std::string& iso, int days) {   // POSIX; Windows: sscanf
+    static std::string addDays(const std::string& iso, int days) {
         std::tm tm{}; strptime(iso.c_str(), "%Y-%m-%d", &tm);
-        tm.tm_mday += days; std::mktime(&tm);           // нормализует переходы месяца/года
+        tm.tm_mday += days; std::mktime(&tm);
         char buf[11]; std::strftime(buf, sizeof buf, "%Y-%m-%d", &tm); return buf;
     }
 private:
@@ -88,7 +88,7 @@ private:
     std::optional<std::string> returnDate_;
 };
 
-// Порт хранилища: сервис зависит от него, а не от libpqxx.
+// Сервис зависит от порта, а не от libpqxx.
 struct IStore {
     virtual ~IStore() = default;
     virtual Book addBook(const Book&) = 0;
