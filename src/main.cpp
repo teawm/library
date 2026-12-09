@@ -13,7 +13,7 @@ std::string conninfoFromEnv() {
                     " port=" + env("PGPORT", "5432") +
                     " dbname=" + env("PGDATABASE", "library") +
                     " user=" + env("PGUSER", "postgres");
-    if (const char* pw = std::getenv("PGPASSWORD")) s += " password=" + pw;
+    if (const char* pw = std::getenv("PGPASSWORD")) s += std::string(" password=") + pw;
     return s;
 }
 std::string readLine(const std::string& prompt) {
